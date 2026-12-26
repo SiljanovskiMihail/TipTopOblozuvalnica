@@ -622,14 +622,14 @@ describe("POST /register - Complete Registration Flow", () => {
     test("should register user for verification (user-to-verify)", async () => {
     // Store these before registration
     // Change Matichen
-    const plainMatichen = "3693693693696";
+    const plainMatichen = "3693693693702";
     userMatichen = plainMatichen;  // Store the PLAIN text matichen
     
     const res = await request(app)
       .post("/register")
       .attach("id-photo", "./uploads/BunTest.png")
       // Change username
-      .field("register-user", "new6")
+      .field("register-user", "new12")
       .field("register-matichen", plainMatichen)  // Send plain text
       .field("register-password", "password1");
 
@@ -638,7 +638,7 @@ describe("POST /register - Complete Registration Flow", () => {
     
     // Get the actual database ID
     // Change user for Query 
-    const [users] = await pool.query('SELECT id FROM users WHERE username = ?', ['new6']);
+    const [users] = await pool.query('SELECT id FROM users WHERE username = ?', ['new12']);
     userIdToVerify = users[0].id;
     
     console.log(`✅ User created - ID: ${userIdToVerify}, Matichen: ${userMatichen}`);
@@ -678,7 +678,7 @@ describe("POST /register - Complete Registration Flow", () => {
     
     // Check that our users are in the list
     //Change for user 1
-    const user1 = res.body.find(u => u.username === "new5");
+    const user1 = res.body.find(u => u.username === "new12");
     const user2 = res.body.find(u => u.username === "new2");
     expect(user1).toBeDefined();
     expect(user2).toBeDefined();
@@ -1019,16 +1019,16 @@ describe("Matches API", () => {
       const res = await request(app)
         .post("/api/matches")
         .send({
-          match_id_num: "9996",
+          match_id_num: "9952",
           sport_display_name: "Football",
           team1: "Test Team A",
           team2: "Test Team B",
           match_time: "2025-12-31 20:00:00",
-                is_main_odd: [
-                    { odd_type: "1", odd_value: 1.80 },
-                    { odd_type: "X", odd_value: 12.00 },
-                    { odd_type: "2", odd_value: 2.10 }
-                ]
+                odds: [
+                        { odd_type: "1", odd_value: 1.80, is_main_odd: 1 },
+                        { odd_type: "X", odd_value: 12.00, is_main_odd: 1 },
+                        { odd_type: "2", odd_value: 2.10, is_main_odd: 1 }
+                      ]
         });
 
       expect(res.status).toBe(201);
