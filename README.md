@@ -1,16 +1,16 @@
 Tools Used:
-Node.js
-Express.js 
-MySql
-express-session 
-bycript
-multer
-dotenv
-HTML
-CSS
-JavaScript
-Bun.sh
-Supertest
+Node.js,
+Express.js,
+MySql,
+express-session,
+bycript,
+multer,
+dotenv,
+HTML,
+CSS,
+JavaScript,
+Bun.sh,
+Supertest,
 happy-dom
 
 Download .sql file and upload to local MySql Database
